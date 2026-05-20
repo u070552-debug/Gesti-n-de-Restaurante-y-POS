@@ -1,0 +1,6 @@
+{
+  "name": "Gestión de Restaurante y POS",
+  "description": "Sistema completo para la gestión de ventas, inventario, mesas, pedidos, comandas, personal, horarios, clientes y cobros del restaurante.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
