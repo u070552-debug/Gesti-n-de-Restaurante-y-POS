@@ -377,24 +377,24 @@ export default function App() {
       {/* 1. TOP PREMIUM BAR */}
       <header className="bg-slate-950/45 backdrop-blur-xl border-b border-white/5 sticky top-0 z-40 select-none relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20 text-white font-bold text-xs">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20 text-white font-bold text-xs shrink-0">
               SB
             </div>
-            <div>
-              <span className="text-sm font-display font-extrabold tracking-wider bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent uppercase">Sabor & Brasa</span>
+            <div className="min-w-0">
+              <span className="text-xs sm:text-sm font-display font-extrabold tracking-wider bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent uppercase truncate block">Sabor & Brasa</span>
               <span className="hidden sm:inline-block text-[10px] ml-2 text-slate-500 border-l border-white/10 pl-2">Gourmet Bistro POS</span>
             </div>
           </div>
           
           {/* Active Operator Tag */}
           {currentUser && (
-            <div className="flex items-center gap-2 border-r border-white/10 pr-4">
-              <span className="text-slate-200 font-bold text-xs bg-white/5 border border-white/5 px-2.5 py-1 rounded-xl flex items-center gap-1.5 shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
-                <span className="font-sans font-medium text-slate-400">Operador:</span>
-                <strong className="text-orange-300 font-bold">{currentUser.name}</strong>
-                <span className="text-[10px] bg-white/10 text-slate-300 px-1.5 py-0.5 rounded-md font-sans uppercase font-extrabold tracking-wide">
+            <div className="flex items-center gap-1.5 sm:gap-2 border-r border-white/10 pr-2 sm:pr-4 min-w-0">
+              <span className="text-slate-200 font-bold text-[11px] sm:text-xs bg-white/5 border border-white/5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-xl flex items-center gap-1 sm:gap-1.5 shadow-sm min-w-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-400 shrink-0"></span>
+                <span className="hidden md:inline font-sans font-medium text-slate-400">Operador:</span>
+                <strong className="text-orange-300 font-bold max-w-[50px] xs:max-w-[70px] sm:max-w-none truncate">{currentUser.name}</strong>
+                <span className="hidden sm:inline-block text-[9px] bg-white/10 text-slate-300 px-1.5 py-0.5 rounded-md font-sans uppercase font-extrabold tracking-wide shrink-0">
                   {currentUser.role === 'mesero' ? 'Mesero' : currentUser.role}
                 </span>
               </span>
@@ -403,32 +403,32 @@ export default function App() {
                   setCurrentUser(null);
                   triggerNotification('Terminal bloqueada. Por favor introduce tu PIN.', 'warning');
                 }}
-                className="text-[11px] text-rose-400 hover:text-white bg-rose-500/10 hover:bg-rose-600/50 border border-rose-500/20 rounded-xl px-2.5 py-1 font-extrabold transition cursor-pointer select-none flex items-center gap-1"
-                title="Bloquear terminal e intercambiar de cuenta"
+                className="text-[10px] sm:text-[11px] text-rose-450 hover:text-white bg-rose-500/10 hover:bg-rose-600/50 border border-rose-500/20 rounded-xl px-1.5 py-0.5 sm:px-2.5 sm:py-1 font-extrabold transition cursor-pointer select-none flex items-center gap-1 shrink-0"
+                title="Bloquear"
               >
                 <Lock className="w-3 h-3" />
-                <span>Bloquear</span>
+                <span className="hidden xs:inline">Bloquear</span>
               </button>
             </div>
           )}
 
           {/* Running Clock and Active alerts Indicator */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <div className="hidden md:flex items-center gap-1.5 text-xs text-slate-400 font-mono">
               <Clock className="w-3.5 h-3.5 text-orange-500" />
               <span>{currentTime || '17:54'}</span>
             </div>
 
             <div className="flex items-center gap-2 text-xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="text-slate-400 font-medium font-mono text-[11px] bg-white/5 border border-white/5 px-2 py-0.5 rounded-md">Terminal 3000 Active</span>
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="text-slate-400 font-medium font-mono text-[10px] sm:text-[11px] bg-white/5 border border-white/5 px-2 py-0.5 rounded-md">Port 3000</span>
             </div>
           </div>
         </div>
       </header>
 
-      {/* 2. SUB-NAVIGATION TOOLBAR TAB SELECTOR */}
-      <nav className="bg-slate-950/20 backdrop-blur-md border-b border-white/5 sticky top-12 z-30 select-none relative">
+      {/* 2. SUB-NAVIGATION TOOLBAR TAB SELECTOR (Hidden on mobile, layout is at bottom) */}
+      <nav className="hidden md:block bg-slate-950/20 backdrop-blur-md border-b border-white/5 sticky top-12 z-30 select-none relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-start gap-1.5 overflow-x-auto py-2.5 scrollbar-none font-semibold text-xs">
           {[
             { tag: 'dashboard', label: 'Dashboard Analítico', icon: TrendingUp },
@@ -463,7 +463,7 @@ export default function App() {
       </nav>
 
       {/* 3. MAIN WORKSPACE */}
-      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
+      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 relative z-10 pb-24 md:pb-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -528,28 +528,67 @@ export default function App() {
       </main>
 
       {/* FOOTER STATUS DETAILS */}
-      <footer className="bg-slate-950/15 border-t border-white/5 py-4 select-none relative z-10">
+      <footer className="bg-slate-950/15 border-t border-white/5 py-4 pb-24 md:pb-4 select-none relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-medium text-slate-500">
           <p>© 2026 Sabor & Brasa. Sistema Universitario de Gestión y Control POS.</p>
           <div className="flex items-center gap-3">
             <span>Base de datos: <strong className="text-slate-400 font-mono">localStorage Sincronizado</strong></span>
             <span className="hidden sm:inline">•</span>
-            <span>Versión compilada: <strong className="text-slate-400">v1.2 (React 19)</strong></span>
+            <span>Versión compilada: <strong className="text-slate-400 font-mono">v1.3 (Mobile Fluid)</strong></span>
           </div>
         </div>
       </footer>
 
-      {/* TOAST SYSTEM ALERTS */}
-      <div className="fixed bottom-5 right-5 z-55 flex flex-col gap-2 max-w-sm w-full select-none">
+      {/* 4. MOBILE BOTTOM FIXED TAB BAR (Thumb-friendly & beautifully animated) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0c0c0f]/95 backdrop-blur-xl border-t border-white/10 px-1 py-1.5 flex justify-around items-center select-none shadow-[0_-8px_24px_rgba(0,0,0,0.6)]">
+        {[
+          { tag: 'dashboard', label: 'Dashboard', icon: TrendingUp },
+          { tag: 'mesas', label: 'Comandas', icon: UtensilsCrossed },
+          { tag: 'inventario', label: 'Almacén', icon: Package },
+          { tag: 'personal', label: 'Personal', icon: Users },
+          { tag: 'clientes', label: 'Cierre', icon: UserCheck }
+        ].filter(tab => {
+          if (currentUser && currentUser.role === 'mesero') {
+            return tab.tag === 'mesas';
+          }
+          return true;
+        }).map((tab) => {
+          const Icon = tab.icon;
+          const isSelected = activeTab === tab.tag;
+          return (
+            <button
+              key={tab.tag}
+              onClick={() => setActiveTab(tab.tag)}
+              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition-all relative ${
+                isSelected 
+                  ? 'text-orange-400 font-bold scale-102' 
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Icon className={`w-5 h-5 ${isSelected ? 'stroke-[2.2px] text-orange-400' : 'stroke-[1.6px]'}`} />
+              <span className="text-[9px] mt-1 font-semibold tracking-wide truncate max-w-[55px] text-center">{tab.label}</span>
+              {isSelected && (
+                <motion.span 
+                  layoutId="activeIndicator"
+                  className="absolute -bottom-1.5 w-6 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 rounded-full"
+                />
+              )}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* TOAST SYSTEM ALERTS (Shifted up on mobile to avoid covering by bottom tab-bar) */}
+      <div className="fixed bottom-20 md:bottom-5 right-5 left-5 md:left-auto z-55 flex flex-col gap-2 max-w-sm select-none">
         <AnimatePresence>
           {notifications.map(n => (
             <motion.div
               key={n.id}
-              initial={{ opacity: 0, x: 20, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 40, scale: 0.92 }}
+              initial={{ opacity: 0, y: 15, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 15, scale: 0.92 }}
               transition={{ type: 'spring', damping: 20, stiffness: 220 }}
-              className={`p-3.5 rounded-xl border flex items-start gap-2.5 shadow-md backdrop-blur-lg ${
+              className={`p-3.5 rounded-xl border flex items-start gap-2.5 shadow-lg backdrop-blur-lg ${
                 n.type === 'success' 
                   ? 'bg-emerald-950/90 border-emerald-800 text-emerald-100 shadow-emerald-950/40' 
                   : 'bg-rose-950/90 border-rose-800 text-rose-100 shadow-rose-950/40'

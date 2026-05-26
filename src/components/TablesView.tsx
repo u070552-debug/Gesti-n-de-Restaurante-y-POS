@@ -56,6 +56,7 @@ export default function TablesView({
 }: TablesViewProps) {
   const [selectedTableId, setSelectedTableId] = useState<string | null>(tables[0]?.id || null);
   const [takeoutActive, setTakeoutActive] = useState<boolean>(false);
+  const [mobilePane, setMobilePane] = useState<'mesas' | 'comanda'>('mesas');
   
   // Create state for temporary checkout/comanda creation
   const [isCreatingOrder, setIsCreatingOrder] = useState<boolean>(false);
@@ -146,6 +147,7 @@ export default function TablesView({
     }
 
     setIsCreatingOrder(false);
+    setMobilePane('comanda');
     onShowNotification('Comanda iniciada con éxito. Agrega platillos.', 'success');
   };
 
@@ -456,18 +458,18 @@ export default function TablesView({
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6 pb-6">
       {/* Title Area */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h2 className="text-xl font-display font-bold text-slate-100 tracking-tight">Salón de Mesas y Comandas en Directo</h2>
-          <p className="text-xs text-slate-400">Haz clic en una mesa para abrir comanda, despachar comandas a cocina y procesar cobros.</p>
+          <h2 className="text-lg sm:text-xl font-display font-bold text-slate-100 tracking-tight">Salón de Mesas y Comandas</h2>
+          <p className="text-[11px] sm:text-xs text-slate-400">Toca una mesa para abrir comanda, despachar a cocina y cobrar.</p>
         </div>
         
         {/* Toggle para Takeout */}
         <div className="flex bg-white/5 border border-white/5 rounded-xl p-1 gap-1.5 w-full sm:w-auto self-start">
           <button
-            onClick={() => { setTakeoutActive(false); setSelectedTableId(tables[0]?.id || null); }}
+            onClick={() => { setTakeoutActive(false); setSelectedTableId(tables[0]?.id || null); setMobilePane('mesas'); }}
             className={`flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               !takeoutActive 
                 ? 'bg-gradient-to-r from-orange-500/20 to-red-650/20 border border-orange-500/20 text-orange-400 shadow-xs' 
@@ -477,7 +479,7 @@ export default function TablesView({
             Servicio en Mesas
           </button>
           <button
-            onClick={() => { setTakeoutActive(true); setSelectedTableId(null); }}
+            onClick={() => { setTakeoutActive(true); setSelectedTableId(null); setMobilePane('comanda'); }}
             className={`flex-1 sm:flex-none px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               takeoutActive 
                 ? 'bg-gradient-to-r from-orange-500/20 to-red-650/20 border border-orange-500/20 text-orange-400 shadow-xs' 
@@ -489,12 +491,50 @@ export default function TablesView({
         </div>
       </div>
 
+      {/* Dynamic mobile switcher panel selector */}
+      <div className="flex lg:hidden bg-slate-950/85 border border-white/10 p-1 rounded-2xl gap-1 w-full select-none">
+        <button
+          type="button"
+          onClick={() => setMobilePane('mesas')}
+          className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer ${
+            mobilePane === 'mesas'
+              ? 'bg-gradient-to-r from-orange-500 to-red-650 hover:from-orange-550 border border-orange-400/10 text-white shadow-md shadow-orange-500/10'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <span>🏠 Plano de Mesas</span>
+          <span className="text-[10px] bg-white/10 text-slate-200 px-1.5 py-0.5 rounded-full font-mono font-bold">
+            {tables.length}
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobilePane('comanda')}
+          className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition duration-155 flex items-center justify-center gap-1.5 cursor-pointer ${
+            mobilePane === 'comanda'
+              ? 'bg-gradient-to-r from-orange-500 to-red-650 hover:from-orange-550 border border-orange-400/10 text-white shadow-md shadow-orange-500/10'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <span>📋 Detalle Comanda</span>
+          {activeOrder ? (
+            <span className="text-[10px] bg-orange-650/45 text-orange-300 border border-orange-500/20 px-1.5 py-0.5 rounded-md font-bold font-mono">
+              ${activeOrder.total}
+            </span>
+          ) : (
+            <span className="text-[10px] bg-white/5 text-slate-500 px-1.5 py-0.5 rounded-full font-mono">
+              Vacía
+            </span>
+          )}
+        </button>
+      </div>
+
       {/* Grid Layout: Left Room Table Map / Right active comanda */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* 1. ROOM TABLE GRID AND STATE OVERVIEW (LEFT 7 COLUMNS) */}
         {!takeoutActive ? (
-          <div className="lg:col-span-7 bg-white/3 backdrop-blur-md rounded-3xl p-6 border border-white/5 shadow-lg space-y-6">
+          <div className={`lg:col-span-7 bg-white/3 backdrop-blur-md rounded-3xl p-4 sm:p-6 border border-white/5 shadow-lg space-y-6 ${mobilePane === 'mesas' ? 'block' : 'hidden lg:block'}`}>
             <div className="flex items-center justify-between text-xs font-semibold text-slate-400 uppercase tracking-wider">
               <span>Distribución del Restaurante</span>
               <div className="flex items-center gap-1.5 text-[10px]">
@@ -520,7 +560,7 @@ export default function TablesView({
                 return (
                   <button
                     key={table.id}
-                    onClick={() => { setSelectedTableId(table.id); setTakeoutActive(false); }}
+                    onClick={() => { setSelectedTableId(table.id); setTakeoutActive(false); setMobilePane('comanda'); }}
                     className={`aspect-square rounded-2xl border p-4 transition-all duration-200 flex flex-col justify-between text-left focus:outline-none cursor-pointer ${stateColor} ${
                       isSelected ? 'ring-2 ring-orange-500/50 border-orange-500/30 scale-[1.02] shadow-[0_0_15px_rgba(249,115,22,0.15)]' : ''
                     }`}
@@ -577,7 +617,7 @@ export default function TablesView({
           </div>
         ) : (
           /* Takeout view placeholder side card */
-          <div className="lg:col-span-7 bg-white/3 backdrop-blur-md rounded-3xl p-6 border border-white/5 shadow-lg space-y-4">
+          <div className={`lg:col-span-7 bg-white/3 backdrop-blur-md rounded-3xl p-6 border border-white/5 shadow-lg space-y-4 ${mobilePane === 'mesas' ? 'block' : 'hidden lg:block'}`}>
             <div className="flex items-center justify-between">
               <h3 className="text-md font-display font-bold text-white">Servicio Para Llevar</h3>
               <span className="px-2 py-0.5 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded text-xs font-semibold">Mostrador</span>
@@ -603,7 +643,7 @@ export default function TablesView({
         )}
 
         {/* 2. COMANDA TICKET SUMMARY / ORDER DETAIL PANEL (RIGHT 5 COLUMNS) */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
+        <div className={`lg:col-span-5 flex flex-col gap-4 ${mobilePane === 'comanda' ? 'block' : 'hidden lg:block'}`}>
           
           {/* Active order card */}
           {activeOrder ? (
